@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>ROBOBEAR 機器熊 - 天堂經典版智能輔助 | 全自動練功打寶</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: #0a0c12;
+            color: #e6e9f0;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #f5b042 0%, #e67e22 100%);
+            color: #0a0c12;
+            box-shadow: 0 4px 12px rgba(230, 126, 34, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(230, 126, 34, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.08);
+            color: #f5b042;
+            border: 1px solid rgba(245,176,66,0.4);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(245,176,66,0.15);
+            border-color: #f5b042;
+        }
+
+        .navbar {
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            background: rgba(10,12,18,0.8);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f5b042, #ff7e05);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links a {
+            color: #ccc;
+            text-decoration: none;
+            margin-left: 28px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #f5b042;
+        }
+
+        .hero {
+            padding: 80px 0 60px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff, #f5b042);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #aaa;
+            max-width: 700px;
+            margin: 0 auto 32px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .section {
+            padding: 70px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 48px;
+            font-weight: 700;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: rgba(20, 22, 32, 0.6);
+            backdrop-filter: blur(4px);
+            border-radius: 28px;
+            padding: 28px 24px;
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: all 0.25s;
+        }
+
+        .feature-card:hover {
+            border-color: rgba(245,176,66,0.3);
+            transform: translateY(-4px);
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: #b0b3c5;
+            font-size: 15px;
+        }
+
+        .pricing-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .pricing-card {
+            background: #11141f;
+            border-radius: 32px;
+            padding: 32px 28px;
+            width: 280px;
+            text-align: center;
+            border: 1px solid #2a2e3f;
+            transition: 0.2s;
+        }
+
+        .pricing-card.popular {
+            border-color: #f5b042;
+            box-shadow: 0 8px 24px rgba(245,176,66,0.2);
+            transform: scale(1.02);
+        }
+
+        .price {
+            font-size: 42px;
+            font-weight: 800;
+            margin: 20px 0;
+            color: #f5b042;
+        }
+
+        .price small {
+            font-size: 16px;
+            font-weight: 400;
+            color: #888;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            margin: 24px 0;
+            text-align: left;
+            padding-left: 8px;
+        }
+
+        .pricing-card li {
+            margin: 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .buy-btn {
+            width: 100%;
+            background: #f5b042;
+            color: #0a0c12;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        .qq-section {
+            background: linear-gradient(145deg, #0f1220, #080a12);
+            border-radius: 48px;
+            padding: 48px 32px;
+            text-align: center;
+            margin: 40px 0;
+            border: 1px solid rgba(245,176,66,0.3);
+        }
+
+        .qq-number {
+            font-size: 32px;
+            font-weight: 800;
+            background: #1e2a3a;
+            display: inline-block;
+            padding: 12px 32px;
+            border-radius: 60px;
+            letter-spacing: 2px;
+            margin: 20px 0;
+            font-family: monospace;
+        }
+
+        .qr-placeholder {
+            background: #1e1f2c;
+            width: 140px;
+            height: 140px;
+            margin: 20px auto;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #aaa;
+            border: 1px dashed #f5b042;
+        }
+
+        .changelog {
+            background: #0c0f18;
+            border-radius: 32px;
+            padding: 32px;
+            margin-top: 30px;
+        }
+
+        .changelog-item {
+            border-bottom: 1px solid #1e2538;
+            padding: 16px 0;
+        }
+
+        .version {
+            color: #f5b042;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid #1a1e2c;
+            color: #6c6f82;
+            font-size: 13px;
+        }
+
+        @media (max-width: 700px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+            .nav-links a {
+                margin-left: 16px;
+                font-size: 14px;
+            }
+            .qq-number {
+                font-size: 20px;
+                word-break: break-all;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container nav-flex">
+        <div class="logo">⚡ ROBOBEAR · 機器熊</div>
+        <div class="nav-links">
+            <a href="#">首页</a>
+            <a href="#features">功能</a>
+            <a href="#pricing">价格</a>
+            <a href="#qq">QQ群</a>
+            <a href="#changelog">更新</a>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <div class="hero">
+        <div class="container">
+            <h1>天堂经典版 · 智能辅助脚本</h1>
+            <p>全真实鼠标键盘驱动 | 不修改游戏内存 | 仿真人操作 稳定低风险</p>
+            <div class="btn-group">
+                <a href="#qq" class="btn btn-primary">🎁 免费试用 & 加QQ群下载</a>
+                <a href="#pricing" class="btn btn-secondary">💰 查看充值方案</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="features" class="section">
+        <div class="container">
+            <div class="section-title">⚙️ 核心特色 · 解放双手</div>
+            <div class="features-grid">
+                <div class="feature-card"><div class="feature-icon">🖱️</div><h3>真实键鼠模拟</h3><p>全驱动级鼠标键盘操作，行为特征如同真人代练，安全可靠。</p></div>
+                <div class="feature-card"><div class="feature-icon">🛡️</div><h3>不动内存 纯脚本</h3><p>不修改任何游戏内存数据，仅模拟操作，最大限度降低封号风险。</p></div>
+                <div class="feature-card"><div class="feature-icon">🏹</div><h3>全职业适配</h3><p>王族/骑士/妖精/法师/黑妖/龙骑士/幻术师 专属脚本设定。</p></div>
+                <div class="feature-card"><div class="feature-icon">🎒</div><h3>智能补给存仓</h3><p>自动购买药水/箭矢，自动存取仓库，支持血盟仓库，补给无忧。</p></div>
+                <div class="feature-card"><div class="feature-icon">👥</div><h3>跟随团练 · 黑名单</h3><p>主号带辅助，智能跟打；自定义黑名单，遇敌瞬移或反击。</p></div>
+                <div class="feature-card"><div class="feature-icon">✨</div><h3>BUFF/魂体/状态</h3><p>自动加速/体魄/通暢/鎧甲护持，魂体转换，解毒，智能高效。</p></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="pricing" class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="section-title">💎 充值方案 · 畅玩经典</div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>体验版</h3>
+                    <div class="price">免费</div>
+                    <ul>
+                        <li>✅ 限时2小时试用</li>
+                        <li>✅ 基础挂机功能</li>
+                        <li>✅ 体验真实键鼠</li>
+                        <li>❌ 无自动补给存仓</li>
+                    </ul>
+                    <a href="#qq" class="btn btn-secondary buy-btn">免费领取</a>
+                </div>
+                <div class="pricing-card popular">
+                    <h3>🔥 月卡 🔥</h3>
+                    <div class="price">¥500 <small>/ 30天</small></div>
+                    <ul>
+                        <li>✅ 全功能解锁</li>
+                        <li>✅ 自动补给/存仓/脚本</li>
+                        <li>✅ QQ群专属技术支持</li>
+                        <li>✅ 优先更新维护</li>
+                    </ul>
+                    <a href="#qq" class="btn btn-primary buy-btn">联系管理购卡</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>季卡</h3>
+                    <div class="price">¥1000 <small>/ 90天</small></div>
+                    <ul>
+                        <li>✅ 月卡全部功能</li>
+                        <li>✅ 额外赠定制脚本教学</li>
+                        <li>✅ 多开优化指导</li>
+                    </ul>
+                    <a href="#qq" class="btn btn-secondary buy-btn">联系管理购卡</a>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 30px; color: #8f94b0;">※ 支持微信/支付宝转账，购买后秒发卡密，加QQ群联系管理员即可</p>
+        </div>
+    </div>
+
+    <div id="qq" class="section">
+        <div class="container">
+            <div class="qq-section">
+                <h2 style="margin-bottom: 12px;">📢 官方QQ交流群 · 下载与售后</h2>
+                <p style="color: #cbd5ff;">加入QQ群即可免费试用最新版脚本，获取更新、教程和专属辅助</p>
+                <div class="qq-number">🐧 QQ群号：473885388</div>
+                <div class="qr-placeholder">
+                    <span>👆 扫码加群<br>(或直接搜群号)</span>
+                </div>
+                <a href="https://qm.qq.com/q/4TIk10iuTm" target="_blank" class="btn btn-primary" style="margin-top: 12px;">点击一键加群</a>
+                <p style="margin-top: 24px; font-size: 14px;">✅ 加群后公告自取下载链接 | 管理员在线时间 14:00-23:00</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="changelog" class="section">
+        <div class="container">
+            <div class="section-title">📌 近期更新 · 持续优化</div>
+            <div class="changelog">
+                <div class="changelog-item"><span class="version">v1.0.8.5</span> – 2026/03/22<br>新增血盟仓库/优化出售逻辑/精灵属性魔法自动施放</div>
+                <div class="changelog-item"><span class="version">v1.0.8.3</span> – 2026/03/18<br>新增出售物品功能/修复打海底“鱼”的问题/战斗魂体逻辑优化</div>
+                <div class="changelog-item"><span class="version">v1.0.7.5</span> – 2026/03/10<br>被包围瞬移/加速术敏盔/存仓提速/自定义超时秒数</div>
+                <div class="changelog-item"><span class="version">v1.0.6.6</span> – 2026/03/01<br>寻路选怪大幅优化/金幣统计/修復螞蟻洞流沙卡点</div>
+                <div class="changelog-item"><span class="version">v1.0.5.5</span> – 2026/02/20<br>自动鎧甲护持/負重強化/定點掛機腳本分離</div>
+                <div style="margin-top: 16px; text-align: right;"><a href="#" style="color: #f5b042;">查看完整更新记录 →</a></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="container">
+            <div class="section-title">❓ 常见问题</div>
+            <div class="changelog" style="background: #0f1222;">
+                <div class="changelog-item"><strong>Q：会被官方封号吗？</strong><br>A：脚本采用纯模拟操作，不修改内存，极大降低风险。但任何第三方辅助均有理论风险，建议主号谨慎使用，小号挂机。</div>
+                <div class="changelog-item"><strong>Q：支持哪些系统？</strong><br>A：Windows 10 / 11，需安装天堂经典版繁体客户端。</div>
+                <div class="changelog-item"><strong>Q：购买后如何拿到软件？</strong><br>A：加QQ群后联系管理员，支付后发放卡密和下载地址，自助开通。</div>
+                <div class="changelog-item"><strong>Q：更新需要额外付费吗？</strong><br>A：月卡/季卡均在有效期内免费更新，游戏更新后24小时内发布新版。</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="container">
+            <p>© 2026 ROBOBEAR 機器熊 · 天堂经典版智能辅助脚本</p>
+            <p style="margin-top: 10px;">⚠️ 免责声明：本软件仅供学习交流，请勿用于违规用途，使用即视为同意承担相应责任。</p>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>
